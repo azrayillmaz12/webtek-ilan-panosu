@@ -7,6 +7,7 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let yuklendi = false;
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -43,7 +44,25 @@ function ciz(liste) {
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
+// Alan seçimi ve arama kutusu birlikte çalışır.
+function suz() {
+  const alan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+  return ilanlar.filter((ilan) =>
+    (alan === "" || ilan.alan === alan) &&
+    (aranan === "" ||
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan))
+  );
+}
 
+function guncelle() {
+  if (!yuklendi) return;      // hata durumunu "bos" ile ezmemek için
+  ciz(suz());
+}
+
+$("#alan").addEventListener("change", guncelle);
+$("#arama").addEventListener("input", guncelle);
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -54,7 +73,8 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: gövdeyi JSON olarak oku
 
-    ciz(ilanlar);
+        yuklendi = true;
+    guncelle();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
