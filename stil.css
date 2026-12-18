@@ -1,0 +1,36 @@
+:root {
+  --ton: 34;                                 /* öğrenci numaramın son 3 hanesi (034) */
+  --ana: hsl(var(--ton) 60% 35%);
+  --acik: hsl(var(--ton) 60% 95%);
+  --metin: #222;
+  --arka: #fff;
+  --cizgi: hsl(var(--ton) 20% 80%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--metin);
+  background: var(--arka);
+  line-height: 1.5;
+}
+
+header, main, footer { padding: 1rem; max-width: 1100px; margin-inline: auto; }
+
+h1, h2 { color: var(--ana); }
+a { color: var(--ana); }
+nav a { margin-right: 1rem; font-weight: 600; }
+
+input, select, button { font: inherit; padding: .5rem; border: 1px solid var(--cizgi); border-radius: .4rem; }
+button { background: var(--ana); color: #fff; border-color: var(--ana); cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+
+form { display: grid; gap: .4rem; max-width: 30rem; }
+form label { font-weight: 600; margin-top: .4rem; }
+.onay { display: flex; gap: .5rem; align-items: flex-start; margin-top: .6rem; }
+.onay label { margin: 0; font-weight: 400; }
+form button { margin-top: .8rem; }
+
+footer { border-top: 1px solid var(--cizgi); margin-top: 2rem; }
